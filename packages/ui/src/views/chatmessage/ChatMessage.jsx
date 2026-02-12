@@ -1205,16 +1205,12 @@ const ChatMessage = ({ open, chatflowid, isAgentCanvas, isDialog, previews, setP
                     : inputHistory.getNextInput()
             setUserInput(newInput)
         }
-        
         // Otherwise, let the arrow key move the cursor normally
         return
     }
 
-
-    if (e.key === 'Enter') {
-        if (!e.shiftKey && userInput) {
+    if (e.key === 'Enter' && !e.shiftKey) {
             handleSubmit(e)
-        }
     }
     }
 
